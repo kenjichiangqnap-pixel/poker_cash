@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="100BB 現金桌撲克翻前策略訓練工具" />
+  <title>100BB 翻前訓練器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">PRE-FLOP LAB · 100BB CASH</p>
+        <h1>翻前訓練器</h1>
+        <p class="subtitle">依照提供的 100BB 策略表，練習不同位置與對手行動下的決策。</p>
+      </div>
+      <div class="score-card"><span>本回合</span><strong id="score">0 / 0</strong><small id="accuracy">正確率 —</small></div>
+    </header>
+
+    <section class="controls panel">
+      <div class="field"><label for="position">我的位置</label><select id="position"></select></div>
+      <div class="field wide"><label for="scenario">情境</label><select id="scenario"></select></div>
+      <div class="field"><label for="mode">訓練模式</label><select id="mode"><option value="quiz">翻牌測驗</option><option value="reference">策略總覽</option></select></div>
+      <button class="primary" id="newRound">開始新題</button>
+    </section>
+
+    <section class="workspace">
+      <article class="panel trainer" id="trainerPanel">
+        <div class="section-heading"><div><p class="eyebrow">DECISION SPOT</p><h2 id="questionTitle">準備開始</h2></div><span class="pill" id="questionNo">—</span></div>
+        <div class="hand-display"><span>你的手牌</span><strong id="hand">—</strong><small id="handType">選擇情境後開始</small></div>
+        <div class="actions" id="actions">
+          <button data-action="fold">Fold</button><button data-action="call">Call</button><button data-action="raise">Raise</button><button data-action="3bet">3-Bet</button><button data-action="4bet">4-Bet</button>
+        </div>
+        <div class="feedback" id="feedback">選擇上方位置與情境，按「開始新題」開始訓練。</div>
+        <button class="next" id="nextQuestion" disabled>下一題 <span>→</span></button>
+      </article>
+      <aside class="panel chart-panel"><div class="section-heading"><div><p class="eyebrow">REFERENCE CHART</p><h2>策略圖表</h2></div><button class="icon-button" id="zoomChart" title="放大圖表">⛶</button></div><div class="chart-wrap"><img id="chart" alt="翻前策略矩陣" /></div><div class="legend"><span><i class="red"></i>積極行動</span><span><i class="green"></i>跟注／防守</span><span><i class="blue"></i>棄牌／無行動</span><span><i class="dark"></i>不適用</span></div></aside>
+    </section>
+
+    <section class="panel guide"><div><p class="eyebrow">HOW TO USE</p><h2>訓練方式</h2></div><ol><li>選擇你所在的位置與對手行動。</li><li>先遮住或移開右側策略圖，憑記憶回答。</li><li>作答後查看圖表，記錄錯題並重複練習。</li></ol><p class="note">本工具以原始表格內嵌的策略圖為依據；混合頻率牌型請以圖中比例與你的實戰計畫為準。內容為學習用途，並非財務建議。</p></section>
+  </main>
+  <div class="modal" id="modal"><div class="modal-inner"><button class="close" id="closeModal">×</button><img id="modalChart" alt="放大的翻前策略圖" /></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
